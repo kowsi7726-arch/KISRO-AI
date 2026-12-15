@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KISRO AI</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080d19;
+  color: white;
+  text-align: center;
+}
+header {
+  padding: 25px;
+  background: #111a30;
+  font-size: 30px;
+  font-weight: bold;
+  color: #60a5fa;
+}
+main {
+  max-width: 700px;
+  margin: 70px auto;
+  padding: 20px;
+}
+textarea {
+  width: 90%;
+  height: 100px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #17233b;
+  color: white;
+  font-size: 16px;
+}
+button {
+  margin: 10px;
+  padding: 13px 22px;
+  border: 0;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+#answer {
+  margin-top: 25px;
+  padding: 20px;
+  background: #17233b;
+  border-radius: 12px;
+}
+</style>
+</head>
+<body>
+<header>✦ KISRO AI</header>
+<main>
+<h1>Your Personal AI Assistant</h1>
+<p>Chat • Voice • Image Generation</p>
+<textarea id="question" placeholder="Ask KISRO AI anything..."></textarea>
+<br>
+<button onclick="askAI()">Send</button>
+<button onclick="speak()">🎤 Voice Input</button>
+<div id="answer">Welcome to KISRO AI!</div>
+</main>
+<script>
+function askAI() {
+ const q = document.getElementById("question").value;
+ document.getElementById("answer").innerText =
+ "Your question: " + q +
+ "\nAI connection is not configured yet.";
+}
+function speak() {
+ const rec = new (window.SpeechRecognition ||
+ window.webkitSpeechRecognition)();
+ rec.lang = "ta-IN";
+ rec.onresult = e => {
+ document.getElementById("question").value =
+ e.results[0][0].transcript;
+ };
+ rec.start();
+}
+</script>
+</body>
+</html>
